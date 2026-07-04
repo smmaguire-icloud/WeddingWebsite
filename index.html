@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sam &amp; Andre — March 17, 2027</title>
+<meta name="description" content="Sam & Andre are tying the knot! Join us for a classy St. Patrick's celebration.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green-deep:#1e4d33;
+    --green:#2e6b46;
+    --green-soft:#e8f1ea;
+    --gold:#c9a227;
+    --gold-soft:#f0d68a;
+    --ink:#2b3830;
+    --paper:#fdfcf8;
+    --serif:"Playfair Display", Didot, "Bodoni MT", Georgia, serif;
+    --body:"Cormorant Garamond", Garamond, Georgia, serif;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    font-family:var(--body);
+    color:var(--ink);
+    background:var(--paper);
+    overflow-x:hidden;
+    font-size:1.15rem;
+    line-height:1.6;
+  }
+
+  /* ---------- Fixed nav ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:.7rem 1.4rem;
+    background:rgba(253,252,248,.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(201,162,39,.35);
+  }
+  nav .monogram{
+    font-family:var(--serif);
+    font-size:1.25rem; letter-spacing:.12em;
+    color:var(--green-deep);
+    text-decoration:none;
+    white-space:nowrap;
+  }
+  nav .monogram .amp{ color:var(--gold); font-style:italic; }
+  nav .links{ display:flex; gap:1.1rem; align-items:center; flex-wrap:wrap; justify-content:flex-end; }
+  nav .links a{
+    font-family:var(--serif);
+    font-size:.8rem; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--green-deep); text-decoration:none;
+    padding:.25rem 0;
+    border-bottom:2px solid transparent;
+    transition:border-color .25s;
+  }
+  nav .links a:hover{ border-color:var(--gold); }
+  nav .links a.rsvp-btn{
+    background:var(--green-deep); color:var(--paper);
+    padding:.45rem 1.1rem; border-radius:999px;
+    border-bottom:none;
+    transition:background .25s;
+  }
+  nav .links a.rsvp-btn:hover{ background:var(--green); }
+  @media (max-width:640px){
+    nav .links a:not(.rsvp-btn){ display:none; }
+  }
+
+  /* ---------- Scroll story ---------- */
+  #story{ height:700vh; position:relative; }
+  #stage{
+    position:sticky; top:0; height:100vh; overflow:hidden;
+    background:
+      radial-gradient(ellipse 120% 55% at 50% 108%, var(--green-soft) 0%, rgba(232,241,234,.6) 55%, transparent 78%),
+      linear-gradient(180deg, #fdfcf8 0%, #faf7ee 100%);
+  }
+  .hills{
+    position:absolute; left:0; right:0; bottom:0; height:26vh; pointer-events:none;
+  }
+  .hills::before, .hills::after{
+    content:""; position:absolute; border-radius:50%;
+    background:radial-gradient(ellipse at 50% 0%, rgba(46,107,70,.14), rgba(46,107,70,.05) 70%, transparent);
+  }
+  .hills::before{ left:-25%; width:80%; height:150%; top:45%; }
+  .hills::after{ right:-25%; width:85%; height:160%; top:50%; }
+
+  .caption{
+    position:absolute; left:50%; top:16vh;
+    transform:translateX(-50%);
+    width:min(92vw, 620px);
+    text-align:center;
+    opacity:0;
+    pointer-events:none;
+  }
+  .caption h1{
+    font-family:var(--serif); font-weight:600;
+    font-size:clamp(2.2rem, 7vw, 4.2rem);
+    color:var(--green-deep);
+    line-height:1.1;
+  }
+  .caption h1 .amp{ color:var(--gold); font-style:italic; font-weight:400; }
+  .caption .sub{
+    font-family:var(--serif);
+    font-size:clamp(.85rem, 2.4vw, 1.05rem);
+    letter-spacing:.28em; text-transform:uppercase;
+    color:var(--gold); margin-top:1rem;
+  }
+  .caption .line{
+    font-family:var(--serif); font-style:italic;
+    font-size:clamp(1.3rem, 3.6vw, 2rem);
+    color:var(--green);
+  }
+  .caption .shamrock-mark{ font-size:1.6rem; color:var(--green); display:block; margin-bottom:.6rem; }
+
+  .scroll-hint{
+    position:absolute; left:50%; bottom:4vh; transform:translateX(-50%);
+    font-family:var(--serif); letter-spacing:.25em; text-transform:uppercase;
+    font-size:.75rem; color:var(--green);
+    text-align:center; opacity:0; pointer-events:none;
+  }
+  .scroll-hint .arrow{ display:block; font-size:1.2rem; animation:bob 1.6s ease-in-out infinite; }
+  @keyframes bob{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(7px);} }
+
+  /* characters */
+  .char{
+    position:absolute; left:50%; bottom:13vh;
+    pointer-events:none;
+    will-change:transform, opacity;
+  }
+  .char svg{ display:block; height:100%; width:auto; overflow:visible; }
+  #arch{ height:52vh; bottom:12vh; opacity:0; z-index:1; }
+  #groom, #bride{ height:30vh; z-index:4; }
+  #dog{ height:17vh; z-index:5; }
+  #cat1, #cat2{ height:15vh; z-index:5; }
+  #hearts{ height:11vh; bottom:38vh; z-index:6; opacity:0; }
+  .flip{ transform:scaleX(-1); height:100%; }
+
+  .tail-wag{ transform-origin:82% 78%; animation:wag 1.5s ease-in-out infinite; }
+  @keyframes wag{ 0%,100%{ transform:rotate(-8deg);} 50%{ transform:rotate(10deg);} }
+  .tail-sway{ transform-origin:70% 95%; animation:sway 3.4s ease-in-out infinite; }
+  @keyframes sway{ 0%,100%{ transform:rotate(-4deg);} 50%{ transform:rotate(5deg);} }
+
+  #confetti{ position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:7; }
+  #confetti .bit{ position:absolute; top:-8vh; will-change:transform, opacity; opacity:0; }
+  #confetti .clover{ font-size:1.3rem; color:var(--green); }
+  #confetti .fleck{ width:9px; height:9px; border-radius:50%; background:var(--gold); box-shadow:0 0 6px rgba(201,162,39,.6); }
+
+  /* ---------- Content sections ---------- */
+  main{ position:relative; z-index:2; background:var(--paper); }
+  section{
+    max-width:820px; margin:0 auto; padding:5.5rem 1.5rem 2rem;
+    text-align:center;
+  }
+  section h2{
+    font-family:var(--serif); font-weight:600;
+    font-size:clamp(1.9rem, 5vw, 2.6rem);
+    color:var(--green-deep);
+  }
+  .divider{
+    display:flex; align-items:center; justify-content:center; gap:.8rem;
+    margin:1.1rem auto 1.8rem; color:var(--gold);
+  }
+  .divider::before, .divider::after{
+    content:""; height:1px; width:min(90px, 20vw); background:var(--gold);
+    opacity:.6;
+  }
+  .divider .mark{ color:var(--green); font-size:1.1rem; }
+  .cards{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(230px,1fr));
+    gap:1.3rem; margin-top:2rem; text-align:center;
+  }
+  .card{
+    background:#fff;
+    border:1px solid rgba(201,162,39,.4);
+    border-radius:10px;
+    padding:1.8rem 1.4rem;
+    box-shadow:0 8px 24px rgba(30,77,51,.06);
+  }
+  .card h3{
+    font-family:var(--serif); font-size:1.15rem; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--green); margin-bottom:.6rem;
+  }
+  .card .big{
+    font-family:var(--serif); font-size:1.5rem; color:var(--ink);
+  }
+  .card p{ margin-top:.4rem; color:#5a6b60; }
+  .schedule{ margin-top:2rem; text-align:left; max-width:560px; margin-left:auto; margin-right:auto; }
+  .schedule li{
+    list-style:none; display:flex; gap:1.2rem; align-items:baseline;
+    padding:1rem 0; border-bottom:1px solid rgba(201,162,39,.3);
+  }
+  .schedule .time{
+    font-family:var(--serif); color:var(--gold); min-width:5.5rem;
+    letter-spacing:.05em; font-size:1.05rem;
+  }
+  .schedule .what strong{ font-family:var(--serif); color:var(--green-deep); font-weight:600; display:block; }
+  .btn{
+    display:inline-block; margin-top:1.6rem;
+    font-family:var(--serif); letter-spacing:.15em; text-transform:uppercase; font-size:.85rem;
+    color:var(--paper); background:var(--green-deep);
+    padding:.9rem 2.4rem; border-radius:999px; text-decoration:none;
+    border:1px solid var(--green-deep);
+    transition:background .25s, color .25s;
+  }
+  .btn:hover{ background:transparent; color:var(--green-deep); }
+  .btn.gold{ background:transparent; color:var(--green-deep); border:1px solid var(--gold); }
+  .btn.gold:hover{ background:var(--gold); color:#fff; }
+  .faq{ text-align:left; max-width:640px; margin:2rem auto 0; }
+  .faq details{
+    border-bottom:1px solid rgba(201,162,39,.3); padding:1rem .2rem;
+  }
+  .faq summary{
+    font-family:var(--serif); font-size:1.1rem; color:var(--green-deep);
+    cursor:pointer; list-style:none; display:flex; justify-content:space-between; gap:1rem;
+  }
+  .faq summary::after{ content:"+"; color:var(--gold); font-size:1.3rem; }
+  .faq details[open] summary::after{ content:"–"; }
+  .faq details p{ margin-top:.6rem; color:#5a6b60; }
+  footer{
+    text-align:center; padding:4rem 1.5rem 3rem;
+    font-family:var(--serif); color:var(--green-deep);
+  }
+  footer .paws{ color:var(--gold); letter-spacing:.4em; margin-top:.6rem; font-size:.95rem; }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .tail-wag, .tail-sway, .scroll-hint .arrow{ animation:none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="monogram" href="#top">S <span class="amp">&amp;</span> A</a>
+  <div class="links">
+    <a href="#details">The Day</a>
+    <a href="#schedule">Schedule</a>
+    <a href="#travel">Travel</a>
+    <a href="#registry">Registry</a>
+    <a href="#faq">FAQ</a>
+    <a class="rsvp-btn" href="#rsvp">RSVP</a>
+  </div>
+</nav>
+
+<!-- ================= SCROLL STORY ================= -->
+<div id="story" aria-label="Animated story: Sam and Andre, joined by Luna June and the cats">
+  <div id="stage">
+    <div class="hills"></div>
+
+    <!-- captions -->
+    <div class="caption" id="cap-title">
+      <span class="shamrock-mark">☘</span>
+      <h1>Sam <span class="amp">&amp;</span> Andre</h1>
+      <div class="sub">are tying the knot · 03 · 17 · 2027</div>
+    </div>
+    <div class="caption" id="cap-couple"><div class="line">It all started with the two of us…</div></div>
+    <div class="caption" id="cap-dog"><div class="line">…then Luna June leapt into our lives…</div></div>
+    <div class="caption" id="cap-cats"><div class="line">…and the kitties completed the crew.</div></div>
+    <div class="caption" id="cap-finale">
+      <div class="line">Now we're making it official —<br>and you're invited.</div>
+      <div class="sub">March 17, 2027 · Emerald Hills Estate</div>
+    </div>
+
+    <!-- wedding arch -->
+    <div class="char" id="arch">
+      <svg viewBox="0 0 300 270" aria-hidden="true">
+        <path d="M46,262 L46,130 Q46,34 150,34 Q254,34 254,130 L254,262" fill="none" stroke="#c9a227" stroke-width="9" stroke-linecap="round"/>
+        <g fill="#2e6b46">
+          <circle cx="46" cy="150" r="10"/><circle cx="48" cy="120" r="12"/><circle cx="56" cy="92" r="11"/>
+          <circle cx="72" cy="66" r="12"/><circle cx="96" cy="47" r="12"/><circle cx="124" cy="37" r="11"/>
+          <circle cx="150" cy="34" r="12"/><circle cx="176" cy="37" r="11"/><circle cx="204" cy="47" r="12"/>
+          <circle cx="228" cy="66" r="12"/><circle cx="244" cy="92" r="11"/><circle cx="252" cy="120" r="12"/>
+          <circle cx="254" cy="150" r="10"/>
+        </g>
+        <g fill="#3d8759">
+          <circle cx="60" cy="105" r="8"/><circle cx="84" cy="55" r="8"/><circle cx="137" cy="32" r="8"/>
+          <circle cx="190" cy="40" r="8"/><circle cx="238" cy="78" r="8"/><circle cx="250" cy="135" r="8"/>
+        </g>
+        <g fill="#fdfcf8" stroke="#e6d9b8" stroke-width="1">
+          <circle cx="72" cy="70" r="4.5"/><circle cx="110" cy="42" r="4.5"/><circle cx="150" cy="36" r="4.5"/>
+          <circle cx="192" cy="44" r="4.5"/><circle cx="230" cy="72" r="4.5"/><circle cx="250" cy="110" r="4.5"/>
+          <circle cx="50" cy="135" r="4.5"/>
+        </g>
+        <g fill="#f0d68a">
+          <circle cx="92" cy="52" r="3"/><circle cx="130" cy="36" r="3"/><circle cx="170" cy="38" r="3"/>
+          <circle cx="212" cy="56" r="3"/><circle cx="246" cy="95" r="3"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- groom -->
+    <div class="char" id="groom">
+      <svg viewBox="0 0 140 212" aria-hidden="true">
+        <ellipse cx="70" cy="205" rx="42" ry="6" fill="rgba(30,77,51,.12)"/>
+        <rect x="54" y="148" width="13" height="46" rx="5" fill="#1e4d33"/>
+        <rect x="73" y="148" width="13" height="46" rx="5" fill="#1e4d33"/>
+        <ellipse cx="60" cy="197" rx="12" ry="6" fill="#33302b"/>
+        <ellipse cx="80" cy="197" rx="12" ry="6" fill="#33302b"/>
+        <rect x="42" y="86" width="56" height="70" rx="16" fill="#2e6b46"/>
+        <path d="M70,88 L58,88 L70,116 L82,88 Z" fill="#fdfcf8"/>
+        <path d="M70,92 L75,99 L70,120 L65,99 Z" fill="#c9a227"/>
+        <rect x="32" y="92" width="13" height="46" rx="6.5" fill="#2e6b46"/>
+        <rect x="95" y="92" width="13" height="46" rx="6.5" fill="#2e6b46"/>
+        <circle cx="38.5" cy="142" r="6.5" fill="#f1c8a3"/>
+        <circle cx="101.5" cy="142" r="6.5" fill="#f1c8a3"/>
+        <g transform="translate(54,100)">
+          <circle cx="0" cy="-3" r="3.4" fill="#3d8759"/>
+          <circle cx="-3" cy="1" r="3.4" fill="#3d8759"/>
+          <circle cx="3" cy="1" r="3.4" fill="#3d8759"/>
+          <line x1="0" y1="2" x2="0" y2="8" stroke="#2e6b46" stroke-width="1.6"/>
+        </g>
+        <circle cx="70" cy="52" r="30" fill="#f1c8a3"/>
+        <path d="M40,52 Q40,20 70,20 Q100,20 100,52 Q100,38 87,33 Q74,28 56,32 Q44,36 40,52 Z" fill="#4a3325"/>
+        <circle cx="60" cy="54" r="2.6" fill="#33261c"/>
+        <circle cx="80" cy="54" r="2.6" fill="#33261c"/>
+        <path d="M55,47 Q60,44 64,47" fill="none" stroke="#4a3325" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M76,47 Q80,44 85,47" fill="none" stroke="#4a3325" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="54" cy="61" r="3.4" fill="rgba(224,122,111,.35)"/>
+        <circle cx="86" cy="61" r="3.4" fill="rgba(224,122,111,.35)"/>
+        <path d="M62,65 Q70,71 78,65" fill="none" stroke="#b06a4f" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <!-- bride -->
+    <div class="char" id="bride">
+      <svg viewBox="0 0 140 212" aria-hidden="true">
+        <ellipse cx="70" cy="205" rx="44" ry="6" fill="rgba(30,77,51,.12)"/>
+        <path d="M70,90 Q56,94 50,106 Q33,152 39,198 Q70,207 101,198 Q107,152 90,106 Q84,94 70,90 Z" fill="#fdfcf8" stroke="#eee3c8" stroke-width="1.5"/>
+        <path d="M40,190 Q70,199 100,190 L101,198 Q70,207 39,198 Z" fill="#c9a227" opacity=".85"/>
+        <rect x="53" y="82" width="34" height="34" rx="11" fill="#fdfcf8" stroke="#eee3c8" stroke-width="1.5"/>
+        <rect x="49" y="110" width="42" height="9" rx="4.5" fill="#c9a227"/>
+        <rect x="41" y="90" width="11" height="42" rx="5.5" fill="#f1c8a3"/>
+        <rect x="88" y="90" width="11" height="42" rx="5.5" fill="#f1c8a3"/>
+        <g transform="translate(70,140)">
+          <rect x="-5" y="-2" width="10" height="14" rx="4" fill="#c9a227"/>
+          <circle cx="-8" cy="-8" r="6" fill="#2e6b46"/>
+          <circle cx="0" cy="-12" r="7" fill="#3d8759"/>
+          <circle cx="9" cy="-7" r="6" fill="#2e6b46"/>
+          <circle cx="-3" cy="-5" r="5" fill="#3d8759"/>
+          <circle cx="4" cy="-4" r="5" fill="#2e6b46"/>
+          <circle cx="-9" cy="-13" r="2.4" fill="#fdfcf8"/>
+          <circle cx="8" cy="-13" r="2.4" fill="#fdfcf8"/>
+          <circle cx="0" cy="-17" r="2.4" fill="#f0d68a"/>
+        </g>
+        <circle cx="70" cy="52" r="30" fill="#f1c8a3"/>
+        <path d="M38,56 Q33,16 70,15 Q107,16 102,56 Q102,74 95,80 Q98,46 84,37 Q70,31 56,37 Q42,46 45,80 Q38,74 38,56 Z" fill="#6b4a2f"/>
+        <circle cx="45" cy="79" r="7" fill="#6b4a2f"/>
+        <circle cx="95" cy="79" r="7" fill="#6b4a2f"/>
+        <g>
+          <circle cx="52" cy="25" r="3" fill="#f0d68a"/>
+          <circle cx="63" cy="19" r="3" fill="#fdfcf8"/>
+          <circle cx="76" cy="19" r="3" fill="#f0d68a"/>
+          <circle cx="87" cy="25" r="3" fill="#fdfcf8"/>
+          <circle cx="70" cy="17" r="2.6" fill="#3d8759"/>
+        </g>
+        <circle cx="60" cy="54" r="2.6" fill="#33261c"/>
+        <circle cx="80" cy="54" r="2.6" fill="#33261c"/>
+        <path d="M55,50 L52,47 M60,48.5 L58,45 M80,48.5 L82,45 M85,50 L88,47" stroke="#33261c" stroke-width="1.3" stroke-linecap="round"/>
+        <circle cx="53" cy="61" r="3.4" fill="rgba(224,122,111,.4)"/>
+        <circle cx="87" cy="61" r="3.4" fill="rgba(224,122,111,.4)"/>
+        <path d="M62,65 Q70,71 78,65" fill="none" stroke="#b06a4f" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="42" cy="60" r="2.2" fill="#c9a227"/>
+        <circle cx="98" cy="60" r="2.2" fill="#c9a227"/>
+      </svg>
+    </div>
+
+    <!-- Luna June the dog (faces left; she enters from the right) -->
+    <div class="char" id="dog">
+      <svg viewBox="0 0 240 172" aria-hidden="true">
+        <ellipse cx="120" cy="165" rx="80" ry="7" fill="rgba(30,77,51,.12)"/>
+        <g class="tail-wag">
+          <path d="M186,102 Q216,84 226,56" fill="none" stroke="#d9a86c" stroke-width="15" stroke-linecap="round"/>
+          <path d="M222,64 Q226,58 226,54" fill="none" stroke="#e9c491" stroke-width="8" stroke-linecap="round"/>
+        </g>
+        <rect x="86" y="122" width="15" height="40" rx="7" fill="#d9a86c"/>
+        <rect x="158" y="122" width="15" height="40" rx="7" fill="#d9a86c"/>
+        <rect x="108" y="126" width="15" height="38" rx="7" fill="#c99a58"/>
+        <rect x="140" y="126" width="15" height="38" rx="7" fill="#c99a58"/>
+        <ellipse cx="130" cy="106" rx="62" ry="38" fill="#d9a86c"/>
+        <ellipse cx="140" cy="118" rx="34" ry="20" fill="#e9c491"/>
+        <circle cx="58" cy="68" r="35" fill="#d9a86c"/>
+        <ellipse cx="41" cy="82" rx="17" ry="13" fill="#e9c491"/>
+        <circle cx="28" cy="77" r="6" fill="#3a2b20"/>
+        <path d="M38,92 Q44,97 50,93" fill="none" stroke="#3a2b20" stroke-width="2" stroke-linecap="round"/>
+        <path d="M46,95 Q49,106 44,111 Q39,106 42,96 Z" fill="#e4808c"/>
+        <circle cx="56" cy="60" r="3.4" fill="#33261c"/>
+        <circle cx="57.2" cy="58.8" r="1.1" fill="#fff"/>
+        <path d="M74,36 Q98,44 92,82 Q86,94 74,86 Q68,60 74,36 Z" fill="#b9884f"/>
+        <path d="M80,96 L112,96 L96,124 Z" fill="#2e6b46" stroke="#c9a227" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle cx="93" cy="103" r="2" fill="#fdfcf8"/>
+        <circle cx="99" cy="106" r="2" fill="#fdfcf8"/>
+        <circle cx="96" cy="99" r="2" fill="#fdfcf8"/>
+      </svg>
+    </div>
+
+    <!-- cat 1: orange tabby (faces right; enters from the left) -->
+    <div class="char" id="cat1">
+      <svg viewBox="0 0 150 172" aria-hidden="true">
+        <ellipse cx="72" cy="165" rx="52" ry="6" fill="rgba(30,77,51,.12)"/>
+        <g class="tail-sway">
+          <path d="M104,152 Q140,142 132,104" fill="none" stroke="#e8963f" stroke-width="13" stroke-linecap="round"/>
+          <path d="M133,112 Q135,106 132,102" fill="none" stroke="#c9722a" stroke-width="13" stroke-linecap="round"/>
+        </g>
+        <path d="M40,162 Q28,102 70,82 Q112,102 102,162 Q71,170 40,162 Z" fill="#e8963f"/>
+        <path d="M52,110 Q71,102 90,110 M48,126 Q71,117 94,126 M46,142 Q71,133 96,142" fill="none" stroke="#c9722a" stroke-width="4" stroke-linecap="round"/>
+        <path d="M48,40 L54,10 L72,31 Z" fill="#e8963f"/>
+        <path d="M92,40 L86,10 L68,31 Z" fill="#e8963f"/>
+        <path d="M53,35 L56,19 L66,31 Z" fill="#f2b8ac"/>
+        <path d="M87,35 L84,19 L74,31 Z" fill="#f2b8ac"/>
+        <circle cx="70" cy="55" r="29" fill="#e8963f"/>
+        <path d="M50,34 Q56,30 60,34 M80,34 Q84,30 90,34" fill="none" stroke="#c9722a" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="59" cy="52" r="3.2" fill="#33413a"/>
+        <circle cx="81" cy="52" r="3.2" fill="#33413a"/>
+        <path d="M67,62 L73,62 L70,66 Z" fill="#e4808c"/>
+        <path d="M70,66 Q70,70 65,71 M70,66 Q70,70 75,71" fill="none" stroke="#33413a" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M42,58 L26,54 M42,64 L27,64 M98,58 L114,54 M98,64 L113,64" stroke="#8a5a28" stroke-width="1.5" stroke-linecap="round"/>
+        <rect x="52" y="79" width="36" height="8" rx="4" fill="#c9a227"/>
+        <circle cx="70" cy="90" r="4.5" fill="#f0d68a" stroke="#c9a227" stroke-width="1.5"/>
+        <ellipse cx="56" cy="160" rx="10" ry="6" fill="#f4a955"/>
+        <ellipse cx="84" cy="160" rx="10" ry="6" fill="#f4a955"/>
+      </svg>
+    </div>
+
+    <!-- cat 2: charcoal (flipped to face left; enters from the right) -->
+    <div class="char" id="cat2">
+      <div class="flip">
+      <svg viewBox="0 0 150 172" aria-hidden="true">
+        <ellipse cx="72" cy="165" rx="52" ry="6" fill="rgba(30,77,51,.12)"/>
+        <g class="tail-sway">
+          <path d="M104,152 Q140,142 132,104" fill="none" stroke="#4b4b54" stroke-width="13" stroke-linecap="round"/>
+        </g>
+        <path d="M40,162 Q28,102 70,82 Q112,102 102,162 Q71,170 40,162 Z" fill="#4b4b54"/>
+        <path d="M70,92 Q84,104 82,128 Q76,140 70,140 Q64,140 58,128 Q56,104 70,92 Z" fill="#fdfcf8"/>
+        <path d="M48,40 L54,10 L72,31 Z" fill="#4b4b54"/>
+        <path d="M92,40 L86,10 L68,31 Z" fill="#4b4b54"/>
+        <path d="M53,35 L56,19 L66,31 Z" fill="#c8c8d0"/>
+        <path d="M87,35 L84,19 L74,31 Z" fill="#c8c8d0"/>
+        <circle cx="70" cy="55" r="29" fill="#4b4b54"/>
+        <circle cx="59" cy="52" r="3.2" fill="#b7e0a8"/>
+        <circle cx="59" cy="52" r="1.5" fill="#1f2a24"/>
+        <circle cx="81" cy="52" r="3.2" fill="#b7e0a8"/>
+        <circle cx="81" cy="52" r="1.5" fill="#1f2a24"/>
+        <path d="M67,62 L73,62 L70,66 Z" fill="#e4808c"/>
+        <path d="M70,66 Q70,70 65,71 M70,66 Q70,70 75,71" fill="none" stroke="#c8c8d0" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M42,58 L26,54 M42,64 L27,64 M98,58 L114,54 M98,64 L113,64" stroke="#9a9aa4" stroke-width="1.5" stroke-linecap="round"/>
+        <rect x="52" y="79" width="36" height="8" rx="4" fill="#c9a227"/>
+        <circle cx="70" cy="90" r="4.5" fill="#f0d68a" stroke="#c9a227" stroke-width="1.5"/>
+        <ellipse cx="56" cy="160" rx="10" ry="6" fill="#5a5a64"/>
+        <ellipse cx="84" cy="160" rx="10" ry="6" fill="#5a5a64"/>
+      </svg>
+      </div>
+    </div>
+
+    <!-- hearts that pop when the couple meets -->
+    <div class="char" id="hearts">
+      <svg viewBox="0 0 120 90" aria-hidden="true">
+        <path d="M45,30 C45,20 30,16 24,26 C18,16 3,20 3,30 C3,44 24,56 24,56 C24,56 45,44 45,30 Z" fill="#c9a227"/>
+        <path d="M115,22 C115,14 103,11 98,19 C93,11 81,14 81,22 C81,33 98,42 98,42 C98,42 115,33 115,22 Z" fill="#2e6b46"/>
+        <g transform="translate(58,62)" fill="#3d8759">
+          <circle cx="0" cy="-4" r="4.4"/><circle cx="-4" cy="1" r="4.4"/><circle cx="4" cy="1" r="4.4"/>
+          <line x1="0" y1="3" x2="1" y2="11" stroke="#2e6b46" stroke-width="2"/>
+        </g>
+      </svg>
+    </div>
+
+    <div id="confetti"></div>
+
+    <div class="scroll-hint" id="hint-start"><span class="arrow">↓</span>scroll our story</div>
+    <div class="scroll-hint" id="hint-end"><span class="arrow">↓</span>keep going for the details</div>
+  </div>
+</div>
+
+<!-- ================= INFO SECTIONS ================= -->
+<main id="top">
+  <section id="details">
+    <h2>The Big Day</h2>
+    <div class="divider"><span class="mark">☘</span></div>
+    <p style="max-width:560px;margin:0 auto;">Join us for an evening of vows, laughter, and a wee bit of luck as we celebrate the start of our forever — St. Patrick's Day, done classy.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>When</h3>
+        <div class="big">March 17, 2027</div>
+        <p>Ceremony begins at 4:00 in the afternoon. Doors open at 3:30.</p>
+      </div>
+      <div class="card">
+        <h3>Where</h3>
+        <div class="big">Emerald Hills Estate</div>
+        <p>123 Clover Lane<br>Your City, ST 00000</p>
+      </div>
+      <div class="card">
+        <h3>Attire</h3>
+        <div class="big">Garden Formal</div>
+        <p>Greens, golds, and creams encouraged — but wear what makes you feel lucky.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="schedule">
+    <h2>Schedule</h2>
+    <div class="divider"><span class="mark">☘</span></div>
+    <ul class="schedule">
+      <li><span class="time">3:30 pm</span><span class="what"><strong>Guests Arrive</strong>Find your seat and say hello.</span></li>
+      <li><span class="time">4:00 pm</span><span class="what"><strong>Ceremony</strong>We say "I do" under the arch. (Luna June is the flower girl. Obviously.)</span></li>
+      <li><span class="time">4:45 pm</span><span class="what"><strong>Cocktail Hour</strong>Irish coffee, champagne, and hors d'oeuvres on the lawn.</span></li>
+      <li><span class="time">6:00 pm</span><span class="what"><strong>Dinner &amp; Toasts</strong>Raise a glass — sláinte!</span></li>
+      <li><span class="time">7:30 pm</span><span class="what"><strong>Dancing</strong>Until they kick us out.</span></li>
+      <li><span class="time">10:30 pm</span><span class="what"><strong>Send-Off</strong>Sparklers under the stars.</span></li>
+    </ul>
+  </section>
+
+  <section id="travel">
+    <h2>Travel &amp; Stay</h2>
+    <div class="divider"><span class="mark">☘</span></div>
+    <div class="cards">
+      <div class="card">
+        <h3>Getting There</h3>
+        <p>The venue is about 25 minutes from the airport. Parking is free on site, and rideshares are easy to catch at the end of the night.</p>
+      </div>
+      <div class="card">
+        <h3>Hotel Block</h3>
+        <p>We've reserved a block at The Shamrock Inn under "Maguire–Andre Wedding." Book by February 15 for the group rate.</p>
+        <a class="btn gold" href="#" style="margin-top:1rem;">Book a Room</a>
+      </div>
+      <div class="card">
+        <h3>Things to Do</h3>
+        <p>Make a weekend of it! Our favorite pubs, brunch spots, and walking trails — list coming soon.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="registry">
+    <h2>Registry</h2>
+    <div class="divider"><span class="mark">☘</span></div>
+    <p style="max-width:540px;margin:0 auto;">Your presence is the greatest gift — truly. But if you'd like to spoil us (or the pets), you can find our registries below.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a class="btn gold" href="#">Zola</a>
+      <a class="btn gold" href="#">Amazon</a>
+      <a class="btn gold" href="#">Honeymoon Fund</a>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>FAQ</h2>
+    <div class="divider"><span class="mark">☘</span></div>
+    <div class="faq">
+      <details>
+        <summary>Can I bring a plus one?</summary>
+        <p>If your invitation says "and guest," absolutely! Otherwise, please reach out and we'll see what we can do.</p>
+      </details>
+      <details>
+        <summary>Will the pets be there?</summary>
+        <p>Luna June has a formal bandana and a job to do. The kitties will be holding down the fort at home (they didn't want to share the spotlight anyway).</p>
+      </details>
+      <details>
+        <summary>Is the ceremony indoors or outdoors?</summary>
+        <p>Outdoors, weather permitting, with a lovely indoor backup. March can be moody — bring a wrap or jacket.</p>
+      </details>
+      <details>
+        <summary>Do I have to wear green?</summary>
+        <p>Not at all — but we won't stop you. Pinching will be strictly prohibited either way.</p>
+      </details>
+      <details>
+        <summary>When should I RSVP by?</summary>
+        <p>Please RSVP by February 1, 2027 so we can give the caterer a proper headcount.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="rsvp">
+    <h2>RSVP</h2>
+    <div class="divider"><span class="mark">☘</span></div>
+    <p style="max-width:520px;margin:0 auto;">We can't wait to celebrate with you. Kindly reply by <strong>February 1, 2027</strong>.</p>
+    <a class="btn" href="mailto:smmaguire@me.com?subject=Wedding%20RSVP">RSVP by Email</a>
+    <p style="margin-top:1rem;font-style:italic;color:#5a6b60;">(This button can point to a Google Form, Zola, or any RSVP service.)</p>
+  </section>
+</main>
+
+<footer>
+  <div style="font-size:1.4rem;">Sam <span style="color:var(--gold);font-style:italic;">&amp;</span> Andre</div>
+  <div class="paws">☘ 🐾 ☘</div>
+  <div style="margin-top:.4rem;font-size:.95rem;color:#5a6b60;">with Luna June &amp; the kitties · 03.17.2027</div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var story = document.getElementById('story');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var el = {
+    capTitle: $('cap-title'), capCouple: $('cap-couple'), capDog: $('cap-dog'),
+    capCats: $('cap-cats'), capFinale: $('cap-finale'),
+    arch: $('arch'), groom: $('groom'), bride: $('bride'),
+    dog: $('dog'), cat1: $('cat1'), cat2: $('cat2'), hearts: $('hearts'),
+    hintStart: $('hint-start'), hintEnd: $('hint-end')
+  };
+
+  function clamp01(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function seg(p, a, b){ return clamp01((p - a) / (b - a)); }
+  function eio(t){ return t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2) / 2; }
+  function lerp(a, b, t){ return a + (b - a) * t; }
+  // fade in over [a,b], fade out over [c,d]
+  function inOut(p, a, b, c, d){ return seg(p, a, b) * (1 - seg(p, c, d)); }
+
+  function caption(node, p, a, b, c, d){
+    var o = inOut(p, a, b, c, d);
+    node.style.opacity = o;
+    node.style.transform = 'translateX(-50%) translateY(' + lerp(18, 0, seg(p, a, b)) + 'px)';
+  }
+
+  // ---- confetti ----
+  var confettiWrap = document.getElementById('confetti');
+  var bits = [];
+  for (var i = 0; i < 30; i++){
+    var d = document.createElement('div');
+    var clover = i % 3 === 0;
+    d.className = 'bit ' + (clover ? 'clover' : 'fleck');
+    if (clover) d.textContent = '☘';
+    d.style.left = (4 + Math.random() * 92) + 'vw';
+    if (clover) d.style.fontSize = (0.9 + Math.random() * 0.9) + 'rem';
+    confettiWrap.appendChild(d);
+    bits.push({
+      node: d,
+      start: 0.60 + Math.random() * 0.14,
+      dur: 0.24 + Math.random() * 0.10,
+      rot: (Math.random() - 0.5) * 540,
+      swayW: 3 + Math.random() * 5,
+      swayA: 1 + Math.random() * 2.5
+    });
+  }
+
+  function update(){
+    var total = story.offsetHeight - window.innerHeight;
+    var p = clamp01(-story.getBoundingClientRect().top / (total || 1));
+    if (reduced) p = 1;
+
+    // squeeze the family slightly together at the finale
+    var squeeze = 1 - 0.10 * eio(seg(p, .78, .84));
+
+    // title + starting hint
+    caption(el.capTitle, p, -0.02, 0, .10, .16);
+    el.hintStart.style.opacity = 1 - seg(p, .02, .06);
+
+    // arch fades in behind everyone
+    el.arch.style.opacity = seg(p, .08, .16);
+    el.arch.style.transform = 'translateX(-50%) scale(' + lerp(.94, 1, eio(seg(p, .08, .18))) + ')';
+
+    // couple walks in (groom from the left, bride from the right)
+    var tg = eio(seg(p, .10, .24));
+    var gx = lerp(-58, -13, tg);
+    var gy = -Math.abs(Math.sin(seg(p, .10, .24) * Math.PI * 5)) * 9;
+    el.groom.style.transform = 'translateX(-50%) translate(' + (gx * squeeze) + 'vw,' + gy + 'px)';
+
+    var tb = eio(seg(p, .12, .26));
+    var bx = lerp(58, -1, tb);
+    var by = -Math.abs(Math.sin(seg(p, .12, .26) * Math.PI * 5)) * 9;
+    el.bride.style.transform = 'translateX(-50%) translate(' + (bx * squeeze) + 'vw,' + by + 'px)';
+
+    // hearts pop when they meet
+    var th = seg(p, .27, .31);
+    el.hearts.style.opacity = inOut(p, .27, .31, .37, .42);
+    el.hearts.style.transform = 'translateX(-50%) translate(-7vw,' + lerp(10, -14, eio(th)) + 'px) scale(' + lerp(.4, 1, eio(th)) + ')';
+
+    caption(el.capCouple, p, .22, .26, .32, .36);
+
+    // Luna June bounces in from the right
+    var tdRaw = seg(p, .36, .50);
+    var td = eio(tdRaw);
+    var dx = lerp(60, 8, td);
+    var dy = -Math.abs(Math.sin(tdRaw * Math.PI * 3)) * lerp(15, 3, tdRaw) * (window.innerHeight / 100);
+    el.dog.style.opacity = seg(p, .355, .375);
+    el.dog.style.transform = 'translateX(-50%) translate(' + (dx * squeeze) + 'vw,' + dy + 'px)';
+    caption(el.capDog, p, .40, .44, .52, .56);
+
+    // kitties stroll in from both sides
+    var t1 = eio(seg(p, .52, .64));
+    var c1x = lerp(-58, -24, t1);
+    var c1y = -Math.abs(Math.sin(seg(p, .52, .64) * Math.PI * 6)) * 5;
+    el.cat1.style.opacity = seg(p, .515, .535);
+    el.cat1.style.transform = 'translateX(-50%) translate(' + (c1x * squeeze) + 'vw,' + c1y + 'px)';
+
+    var t2 = eio(seg(p, .55, .67));
+    var c2x = lerp(58, 17, t2);
+    var c2y = -Math.abs(Math.sin(seg(p, .55, .67) * Math.PI * 6)) * 5;
+    el.cat2.style.opacity = seg(p, .545, .565);
+    el.cat2.style.transform = 'translateX(-50%) translate(' + (c2x * squeeze) + 'vw,' + c2y + 'px)';
+
+    caption(el.capCats, p, .58, .62, .70, .74);
+
+    // confetti + finale
+    for (var i = 0; i < bits.length; i++){
+      var b = bits[i];
+      var lp = seg(p, b.start, b.start + b.dur);
+      if (lp <= 0 || lp >= 1){
+        b.node.style.opacity = 0;
+        continue;
+      }
+      var fy = lp * 118;
+      var fx = Math.sin(lp * b.swayW) * b.swayA;
+      b.node.style.opacity = Math.min(1, lp * 10) * (1 - seg(lp, .82, 1));
+      b.node.style.transform = 'translate(' + fx + 'vw,' + fy + 'vh) rotate(' + (lp * b.rot) + 'deg)';
+    }
+
+    caption(el.capFinale, p, .76, .81, .93, .98);
+    el.hintEnd.style.opacity = inOut(p, .88, .93, .985, 1);
+  }
+
+  var ticking = false;
+  function onScroll(){
+    if (!ticking){
+      ticking = true;
+      requestAnimationFrame(function(){ update(); ticking = false; });
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+
+  if (reduced) story.style.height = '110vh';
+  update();
+})();
+</script>
+</body>
+</html>
